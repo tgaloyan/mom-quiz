@@ -1,1 +1,74 @@
+function showQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                document.getElementById('question-text').innerText = questions[currentQuestionIndex];
+                const progressPercent = (currentQuestionIndex / questions.length) * 100;
+                document.getElementById('progress').style.width = progressPercent + '%';
+            } else {
+                showResults();
+            }
+        }
 
+        function submitAnswer(chosenName) {
+            answersLog.push({
+                question: questions[currentQuestionIndex],
+                answer: chosenName
+            });
+            
+            // Պահում ենք հեռախոսի հիշողության մեջ
+            localStorage.setItem('mom_quiz_results', JSON.stringify(answersLog));
+
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('game-play').style.display = 'none';
+            document.getElementById('result-screen').classList.add('active');
+            
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = '';
+            
+            answersLog.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'score-item';
+                div.innerHTML = <strong>${index + 1}. ${item.question}</strong><br>👉 Պատասխան՝ ${item.answer === 'Տաթև' ? '🙋‍♀️ Տաթև' : '🙋‍♂️ Տարոն'};
+                summaryList.appendChild(div);
+            });
+
+            updateSecretLog();
+        }
+
+        function updateSecretLog() {
+            const secretContent = document.getElementById('secret-log-content');
+            secretContent.innerHTML = '';
+            answersLog.forEach((item, index) => {
+                let icon = item.answer === 'Տաթև' ? '🙋‍♀️' : '🙋‍♂️';
+                secretContent.innerHTML += ${index + 1}. ${item.question} -> <b>${icon} ${item.answer}</b><br>;
+            });
+        }
+
+        function toggleSecretPanel() {
+            const panel = document.getElementById('secret-panel');
+            const savedAnswers = localStorage.getItem('mom_quiz_results');
+            if (savedAnswers && answersLog.length === 0) {
+                answersLog = JSON.parse(savedAnswers);
+                updateSecretLog();
+            }
+            
+            if (panel.style.display === 'block') {
+                panel.style.display = 'none';
+            } else {
+                panel.style.display = 'block';
+            }
+        }
+
+        window.onload = function() {
+            const savedAnswers = localStorage.getItem('mom_quiz_results');
+            if (savedAnswers) {
+                answersLog = JSON.parse(savedAnswers);
+                updateSecretLog();
+            }
+        };
+    </script>
+</body>
+</html>
