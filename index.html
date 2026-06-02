@@ -1,4 +1,4 @@
-[02.06.2026 21:49] Tatev Galoyan: <!DOCTYPE html>
+[02.06.2026 21:55] Tatev Galoyan: <!DOCTYPE html>
 <html lang="hy">
 <head>
     <meta charset="UTF-8">
@@ -149,16 +149,24 @@
         .score-item strong {
             color: #7b1fa2;
         }
-[02.06.2026 21:49] Tatev Galoyan: .secret-log-btn {
+[02.06.2026 21:55] Tatev Galoyan: .secret-log-btn {
             background: none;
             border: none;
-            color: transparent;
-            font-size: 16px;
+            color: #7b1fa2;
+            font-size: 14px;
             margin-top: 15px;
             cursor: pointer;
             display: inline-block;
-            width: 40px;
-            height: 30px;
+            padding: 8px 16px;
+            background-color: #f3e5f5;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        
+        .secret-log-btn:hover {
+            background-color: #e1bee7;
+            transform: scale(1.02);
         }
         
         .secret-panel {
@@ -174,7 +182,17 @@
             text-align: left;
         }
         .secret-panel h2 { color: #ea80fc; margin-bottom: 15px; border-bottom: 2px solid #ba68c8; padding-bottom: 10px; font-size: 20px; }
-        .close-secret { background: #ba68c8; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; float: right; }
+        .close-secret { background: #ba68c8; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; float: right; margin-bottom: 15px; }
+        .restart-btn {
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+            color: white;
+            border: none;
+            margin-top: 20px;
+        }
+        .restart-btn:active {
+            background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
+            transform: scale(0.98);
+        }
     </style>
 </head>
 <body>
@@ -185,7 +203,7 @@
             <p class="subtitle">Տեսնենք, թե որքան լավ ես ճանաչում երեխաներիդ՝ Տաթևին ու Տարոնին։ 🥰</p>
             <div style="font-size: 55px; margin-bottom: 25px;">👩‍👧‍👦✨</div>
             <div class="btn-container">
-                <button class="btn" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; border: none;" onclick="startGame()">Սկսել Խաղը 🚀</button>
+                <button class="btn" id="startGameBtn" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; border: none;">Սկսել Խաղը 🚀</button>
             </div>
         </div>
 
@@ -195,8 +213,8 @@
             </div>
             <div class="question-text" id="question-text">Հարց</div>
             <div class="btn-container">
-                <button class="btn" onclick="submitAnswer('Տաթև')">🙋‍♀️ Տաթև</button>
-                <button class="btn" onclick="submitAnswer('Տարոն')">🙋‍♂️ Տարոն</button>
+                <button class="btn" id="answerTatevBtn">🙋‍♀️ Տաթև</button>
+                <button class="btn" id="answerTaronBtn">🙋‍♂️ Տարոն</button>
             </div>
         </div>
 
@@ -204,4 +222,209 @@
             <h1>🎉 Վե՛րջ 🎉</h1>
             <p class="subtitle" style="font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #4a148c;">Մայրիկ, դու հաջողությամբ ավարտեցիր թեստը:</p>
             <div style="font-size: 45px; margin-bottom: 15px;">❤️🤗✨</div>
-            <p style="font-size: 14px; line-height:
+            <p style="font-size: 14px; line-height: 1.5; color: #6a1b9a;">Շնորհակալություն խաղալու համար: Դու աշխարհի ամենալավ ու հոգատար մայրիկն ես:</p>
+            
+            <div class="score-summary">
+                <h3 style="color: #4a148c; margin-bottom: 10px; font-size: 15px; text-align: center; border-bottom: 1px solid #e1bee7; padding-bottom: 5px;">📊 Քո ընտրած պատասխանները.</h3>
+                <div id="summary-list"></div>
+            </div>
+            
+            <button class="secret-log-btn" id="secretLogBtn">🔓 Գաղտնի լոգ</button>
+            <button class="btn restart-btn" id="restartBtn">🔄 Խաղալ նորից</button>
+        </div>
+    </div>
+
+    <div id="secret-panel" class="secret-panel">
+        <button class="close-secret" id="closeSecretBtn">Փակել</button>
+        <h2>🕵️‍♀️ Գաղտնի Լոգ (Տաթևի համար)</h2>
+        <p style="color: #e1bee7; margin-bottom: 15px; font-size: 13px;">Մայրիկի ընտրած իրական պատասխանները.</p>
+        <div id="secret-log-content" style="line-height: 2; font-size: 15px;"></div>
+    </div>
+[02.06.2026 21:55] Tatev Galoyan: <script>
+        // Questions array
+        const questions = [
+            "Ո՞վ է ավելի խելացի 🧠",
+            "Ո՞վ է սիրում արթուն մնալ մինչև գիշերվա 3-4-ը 🦉🌙",
+            "Ո՞վ է ավելի ուշ արթնանում 🛌💤",
+            "Ո՞վ ավելի շատ կօգնի, երբ հեռախոսդ «կախի» 📱🛠️",
+            "Ո՞վ է տանը ամենաշատը թափթփում 🧹🤷‍♀️",
+            "Ո՞վ է ամենաշատը գումար ծախսում 💸🛍️",
+            "Ո՞վ է ավելի էմոցիոնալ 🥺🎭",
+            "Ո՞վ է ավելի շատ խոսում 🗣️💬"
+        ];
+
+        let currentQuestionIndex = 0;
+        let answersLog = [];
+
+        // DOM elements
+        const startCard = document.getElementById('start-card');
+        const gamePlay = document.getElementById('game-play');
+        const resultScreen = document.getElementById('result-screen');
+        const progressBar = document.getElementById('progress');
+        const questionText = document.getElementById('question-text');
+        const summaryList = document.getElementById('summary-list');
+        const secretPanel = document.getElementById('secret-panel');
+        const secretLogContent = document.getElementById('secret-log-content');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const answerTatevBtn = document.getElementById('answerTatevBtn');
+        const answerTaronBtn = document.getElementById('answerTaronBtn');
+        const secretLogBtn = document.getElementById('secretLogBtn');
+        const closeSecretBtn = document.getElementById('closeSecretBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // Helper function to save to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('mom_quiz_results', JSON.stringify(answersLog));
+            localStorage.setItem('current_question_index', currentQuestionIndex);
+        }
+
+        // Helper function to load from localStorage
+        function loadFromLocalStorage() {
+            const savedAnswers = localStorage.getItem('mom_quiz_results');
+            const savedIndex = localStorage.getItem('current_question_index');
+            if (savedAnswers) {
+                answersLog = JSON.parse(savedAnswers);
+            }
+            if (savedIndex && parseInt(savedIndex) < questions.length) {
+                currentQuestionIndex = parseInt(savedIndex);
+                // If there's a saved game and not finished, show game play
+                if (currentQuestionIndex > 0 && currentQuestionIndex < questions.length && answersLog.length === currentQuestionIndex) {
+                    startCard.style.display = 'none';
+                    gamePlay.style.display = 'block';
+                    resultScreen.classList.remove('active');
+                    showQuestion();
+                } else if (answersLog.length === questions.length) {
+                    // Game was finished
+                    startCard.style.display = 'none';
+                    gamePlay.style.display = 'none';
+                    resultScreen.classList.add('active');
+                    showResults();
+                } else {
+                    // Start fresh
+                    resetGame();
+                }
+            } else {
+                resetGame();
+            }
+        }
+
+        function resetGame() {
+            currentQuestionIndex = 0;
+            answersLog = [];
+            localStorage.removeItem('mom_quiz_results');
+            localStorage.removeItem('current_question_index');
+            startCard.style.display = 'block';
+            gamePlay.style.display = 'none';
+            resultScreen.classList.remove('active');
+            secretPanel.style.display = 'none';
+        }
+
+        function startGame() {
+            resetGame();
+            startCard.style.display = 'none';
+            gamePlay.style.display = 'block';
+            resultScreen.classList.remove('active');
+            showQuestion();
+        }
+[02.06.2026 21:55] Tatev Galoyan: function showQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                questionText.innerText = questions[currentQuestionIndex];
+                const progressPercent = (currentQuestionIndex / questions.length) * 100;
+                progressBar.style.width = progressPercent + '%';
+            } else {
+                showResults();
+            }
+        }
+
+        function submitAnswer(chosenName) {
+            // Save answer
+            answersLog.push({
+                question: questions[currentQuestionIndex],
+                answer: chosenName
+            });
+            
+            saveToLocalStorage();
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            gamePlay.style.display = 'none';
+            resultScreen.classList.add('active');
+            startCard.style.display = 'none';
+            
+            summaryList.innerHTML = '';
+            
+            for (let i = 0; i < answersLog.length; i++) {
+                const item = answersLog[i];
+                const div = document.createElement('div');
+                div.className = 'score-item';
+                
+                const emoji = (item.answer === 'Տաթև') ? '🙋‍♀️' : '🙋‍♂️';
+                
+                div.innerHTML = '<strong>' + (i + 1) + '. ' + item.question + '</strong><br><span style="color:#7b1fa2; font-weight:500;">👉 Պատասխան՝ ' + emoji + ' ' + item.answer + '</span>';
+                summaryList.appendChild(div);
+            }
+
+            updateSecretLog();
+            // Clear the stored game since it's finished
+            localStorage.removeItem('current_question_index');
+        }
+
+        function updateSecretLog() {
+            secretLogContent.innerHTML = '';
+            
+            if (answersLog.length === 0) {
+                secretLogContent.innerHTML = '<p style="color: #ce93d8;">Դեռևս պատասխաններ չկան։ Սկսիր խաղը։</p>';
+                return;
+            }
+            
+            for (let i = 0; i < answersLog.length; i++) {
+                const item = answersLog[i];
+                const icon = (item.answer === 'Տաթև') ? '🙋‍♀️' : '🙋‍♂️';
+                secretLogContent.innerHTML += (i + 1) + '. ' + item.question + ' -> <b style="color:#ea80fc;">' + icon + ' ' + item.answer + '</b><br>';
+            }
+        }
+
+        function toggleSecretPanel() {
+            if (secretPanel.style.display === 'block') {
+                secretPanel.style.display = 'none';
+            } else {
+                updateSecretLog();
+                secretPanel.style.display = 'block';
+            }
+        }
+
+        // Event listeners
+        startGameBtn.addEventListener('click', startGame);
+        answerTatevBtn.addEventListener('click', () => submitAnswer('Տաթև'));
+        answerTaronBtn.addEventListener('click', () => submitAnswer('Տարոն'));
+        secretLogBtn.addEventListener('click', toggleSecretPanel);
+        closeSecretBtn.addEventListener('click', () => {
+            secretPanel.style.display = 'none';
+        });
+        restartBtn.addEventListener('click', () => {
+            resetGame();
+            startCard.style.display = 'block';
+            gamePlay.style.display = 'none';
+            resultScreen.classList.remove('active');
+            secretPanel.style.display = 'none';
+        });
+
+        // Close secret panel when clicking outside (optional)
+        window.addEventListener('click', (e) => {
+            if (e.target === secretPanel) {
+                secretPanel.style.display = 'none';
+            }
+        });
+
+        // Initialize
+        loadFromLocalStorage();
+    </script>
+</body>
+</html>
