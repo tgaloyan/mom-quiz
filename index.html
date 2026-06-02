@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Մայրիկի Թեստը</title>
-
+    <title>Ո՞վ է ավելի... - Մայրիկի Թեստը</title>
     <style>
         * {
             box-sizing: border-box;
@@ -15,7 +14,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -25,7 +24,7 @@
         }
 
         .game-container {
-            background: #fff;
+            background: #ffffff;
             border-radius: 24px;
             padding: 30px 20px;
             width: 100%;
@@ -35,8 +34,62 @@
             border: 3px solid #ba68c8;
         }
 
-        .screen { display: none; }
-        .screen.active { display: block; }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #6a1b9a;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: #7b1fa2;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #f3e5f5;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid #e1bee7;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ea80fc, #ab47bc);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .question-card {
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.4;
+            color: #4a148c;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
 
         .btn {
             background: #fdf6ff;
@@ -47,186 +100,227 @@
             font-weight: bold;
             border-radius: 16px;
             cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(106, 27, 154, 0.05);
+            outline: none;
             width: 100%;
-            transition: 0.2s;
         }
 
-        .btn:hover {
-            background: #8e24aa;
+        .btn:active {
+            background: linear-gradient(135deg, #ba68c8, #8e24aa);
             color: white;
+            border-color: #ba68c8;
+            transform: scale(0.98);
         }
 
-        .progress-bar {
-            height: 8px;
-            background: #f3e5f5;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 20px;
+        .result-screen {
+            display: none;
         }
 
-        .progress {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #ea80fc, #ab47bc);
-            transition: 0.3s;
+        .result-screen.active {
+            display: block;
         }
 
-        .question-text {
-            font-size: 20px;
-            font-weight: bold;
-            margin: 25px 0;
+        .score-summary {
+            background: #fbf5fe;
+            padding: 15px;
+            border-radius: 16px;
+            margin-top: 20px;
+            text-align: left;
+            max-height: 240px;
+            overflow-y: auto;
+            border: 1px solid #e1bee7;
         }
 
         .score-item {
-            margin-bottom: 10px;
-            padding-bottom: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
             border-bottom: 1px dashed #ce93d8;
+            font-size: 14px;
+            line-height: 1.4;
         }
 
+        .score-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .score-item strong {
+            color: #7b1fa2;
+        }
+
+        .secret-log-btn {
+            background: none;
+            border: none;
+            color: transparent;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+            display: inline-block;
+            width: 40px;
+            height: 30px;
+        }
+        
         .secret-panel {
             display: none;
             position: fixed;
-            inset: 0;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(30, 5, 50, 0.98);
-            color: white;
+            color: #fff;
             padding: 20px;
+            box-sizing: border-box;
+            z-index: 1000;
             overflow-y: auto;
+            text-align: left;
         }
+        .secret-panel h2 { color: #ea80fc; margin-bottom: 15px; border-bottom: 2px solid #ba68c8; padding-bottom: 10px; font-size: 20px; }
+        .close-secret { background: #ba68c8; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; float: right; }
     </style>
 </head>
-
 <body>
-<div class="game-container">
 
-    <div id="startScreen" class="screen active">
-        <h1>🌸 Մայրիկի Թեստը 🌸</h1>
-        <p>Տեսնենք որքան լավ ես ճանաչում երեխաներիդ</p>
-        <button class="btn" id="startBtn">Սկսել 🚀</button>
-    </div>
-
-    <div id="gameScreen" class="screen">
-        <div class="progress-bar">
-            <div class="progress" id="progressFill"></div>
+    <div class="game-container">
+        <div id="start-card" class="question-card active">
+            <h1>🌸 Մայրիկի Թեստը 🌸</h1>
+            <p class="subtitle">Տեսնենք, թե որքան լավ ես ճանաչում երեխաներիդ՝ Տաթևին ու Տարոնին։ 🥰</p>
+            <div style="font-size: 55px; margin-bottom: 25px;">👩‍👧‍👦✨</div>
+            <div class="btn-container">
+                <button class="btn" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; border: none;" onclick="startGame()">Սկսել Խաղը 🚀</button>
+            </div>
         </div>
 
-        <div class="question-text" id="questionDisplay"></div>
+        <div id="game-play" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="question-text" id="question-text">Հարց</div>
+            <div class="btn-container">
+                <button class="btn" onclick="submitAnswer('Տաթև')">🙋‍♀️ Տաթև</button>
+                <button class="btn" onclick="submitAnswer('Տարոն')">🙋‍♂️ Տարոն</button>
+            </div>
+        </div>
 
-        <button class="btn" id="tatevBtn">🙋‍♀️ Տաթև</button>
-        <br><br>
-        <button class="btn" id="taronBtn">🙋‍♂️ Տարոն</button>
+        <div id="result-screen" class="result-screen">
+            <h1>🎉 Վե՛րջ 🎉</h1>
+            <p class="subtitle" style="font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #4a148c;">Մայրիկ, դու հաջողությամբ ավարտեցիր թեստը:</p>
+            <div style="font-size: 45px; margin-bottom: 15px;">❤️🤗✨</div>
+            <p style="font-size: 14px; line-height: 1.5; color: #6a1b9a;">Շնորհակալություն խաղալու համար: Դու աշխարհի ամենալավ ու հոգատար մայրիկն ես:</p>
+            
+            <div class="score-summary">
+                <h3 style="color: #4a148c; margin-bottom: 10px; font-size: 15px; text-align: center; border-bottom: 1px solid #e1bee7; padding-bottom: 5px;">📊 Քո ընտրած պատասխանները.</h3>
+                <div id="summary-list"></div>
+            </div>
+            
+            <button class="secret-log-btn" onclick="toggleSecretPanel()">.</button>
+        </div>
     </div>
 
-    <div id="resultScreen" class="screen">
-        <h2>🎉 Ավարտ 🎉</h2>
-
-        <div id="answersSummary"></div>
-
-        <button class="btn" id="newGameBtn">🔄 Նորից</button>
-        <button class="btn" id="showSecretBtn">🔓 Գաղտնի</button>
+    <div id="secret-panel" class="secret-panel">
+        <button class="close-secret" onclick="toggleSecretPanel()">Փակել</button>
+        <h2>🕵️‍♀️ Գաղտնի Լոգ (Տաթևի համար)</h2>
+        <p style="color: #e1bee7; margin-bottom: 15px; font-size: 13px;">Մայրիկի ընտրած իրական պատասխանները.</p>
+        <div id="secret-log-content" style="line-height: 2; font-size: 15px;"></div>
     </div>
 
-</div>
+    <script>
+        var questions = [
+            "Ո՞վ է ավելի խելացի 🧠",
+            "Ո՞վ է սիրում արթուն մնալ մինչև գիշերվա 3-4-ը 🦉🌙",
+            "Ո՞վ է ավելի ուշ արթնանում 🛌💤",
+            "Ո՞վ ավելի շատ կօգնի, երբ հեռախոսդ «կախի» 📱🛠️",
+            "Ո՞վ է տանը ամենաշատը թափթփում 🧹🤷‍♀️",
+            "Ո՞վ է ամենաշատը գումար ծախսում 💸🛍️",
+            "Ո՞վ է ավելի էմոցիոնալ 🥺🎭",
+            "Ո՞վ է ավելի շատ խոսում 🗣️💬"
+        ];
 
-<div id="secretPanel" class="secret-panel">
-    <button class="btn" id="closeSecretPanelBtn">Փակել</button>
-    <div id="secretContent"></div>
-</div>
+        var currentQuestionIndex = 0;
+        var answersLog = [];
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    const QUESTIONS = [
-        "Ո՞վ է ավելի խելացի 🧠",
-        "Ո՞վ է ուշ քնում 🌙",
-        "Ո՞վ է ուշ արթնանում 🛌",
-        "Ո՞վ է շատ խոսում 🗣️"
-    ];
-
-    let currentIndex = 0;
-    let userAnswers = [];
-
-    const screens = {
-        start: document.getElementById("startScreen"),
-        game: document.getElementById("gameScreen"),
-        result: document.getElementById("resultScreen")
-    };
-
-    const questionDisplay = document.getElementById("questionDisplay");
-    const progressFill = document.getElementById("progressFill");
-
-    function showScreen(name) {
-        Object.values(screens).forEach(s => s.classList.remove("active"));
-        screens[name].classList.add("active");
-    }
-
-    function updateQuestion() {
-        questionDisplay.textContent = QUESTIONS[currentIndex];
-        progressFill.style.width = (currentIndex / QUESTIONS.length) * 100 + "%";
-    }
-
-    function save(answer) {
-        userAnswers.push({
-            q: QUESTIONS[currentIndex],
-            a: answer
-        });
-
-        currentIndex++;
-
-        if (currentIndex >= QUESTIONS.length) {
-            showResults();
-        } else {
-            updateQuestion();
+        function startGame() {
+            document.getElementById('start-card').style.display = 'none';
+            document.getElementById('game-play').style.display = 'block';
+            showQuestion();
         }
-    }
 
-    function showResults() {
-        const box = document.getElementById("answersSummary");
-        box.innerHTML = "";
+        function showQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                document.getElementById('question-text').innerText = questions[currentQuestionIndex];
+                var progressPercent = (currentQuestionIndex / questions.length) * 100;
+                document.getElementById('progress').style.width = progressPercent + '%';
+            } else {
+                showResults();
+            }
+        }
 
-        userAnswers.forEach((item, i) => {
-            const div = document.createElement("div");
+        function submitAnswer(chosenName) {
+            answersLog.push({
+                question: questions[currentQuestionIndex],
+                answer: chosenName
+            });
+            
+            localStorage.setItem('mom_quiz_results', JSON.stringify(answersLog));
 
-            // FIXED SYNTAX HERE
-            div.innerHTML =
-                `<strong>${i + 1}. ${item.q}</strong><br>👉 ${item.a}`;
+            currentQuestionIndex++;
+            showQuestion();
+        }
 
-            div.className = "score-item";
-            box.appendChild(div);
-        });
+        function showResults() {
+            document.getElementById('game-play').style.display = 'none';
+            document.getElementById('result-screen').className = 'result-screen active';
+            
+            var summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = '';
+            
+            for (var i = 0; i < answersLog.length; i++) {
+                var item = answersLog[i];
+                var div = document.createElement('div');
+                div.className = 'score-item';
+                
+                var emoji = (item.answer === 'Տաթև') ? '🙋‍♀️' : '🙋‍♂️';
+                
+                // Անվտանգ տեքստի տեղադրում առանց ներքին սխալների
+                div.innerHTML = '<strong>' + (i + 1) + '. ' + item.question + '</strong><br><span style="color:#7b1fa2; font-weight:500;">👉 Պատասխան՝ ' + emoji + ' ' + item.answer + '</span>';
+                summaryList.appendChild(div);
+            }
 
-        showScreen("result");
-    }
+            updateSecretLog();
+        }
 
-    function startGame() {
-        currentIndex = 0;
-        userAnswers = [];
-        showScreen("game");
-        updateQuestion();
-    }
+        function updateSecretLog() {
+            var secretContent = document.getElementById('secret-log-content');
+            secretContent.innerHTML = '';
+            
+            for (var i = 0; i < answersLog.length; i++) {
+                var item = answersLog[i];
+                var icon = (item.answer === 'Տաթև') ? '🙋‍♀️' : '🙋‍♂️';
+                secretContent.innerHTML += (i + 1) + '. ' + item.question + ' -> <b style="color:#ea80fc;">' + icon + ' ' + item.answer + '</b><br>';
+            }
+        }
 
-    document.getElementById("startBtn").onclick = startGame;
-    document.getElementById("tatevBtn").onclick = () => save("Տաթև");
-    document.getElementById("taronBtn").onclick = () => save("Տարոն");
-    document.getElementById("newGameBtn").onclick = startGame;
+        function toggleSecretPanel() {
+            var panel = document.getElementById('secret-panel');
+            var savedAnswers = localStorage.getItem('mom_quiz_results');
+            if (savedAnswers && answersLog.length === 0) {
+                answersLog = JSON.parse(savedAnswers);
+                updateSecretLog();
+            }
+            
+            if (panel.style.display === 'block') {
+                panel.style.display = 'none';
+            } else {
+                panel.style.display = 'block';
+            }
+        }
 
-    document.getElementById("showSecretBtn").onclick = () => {
-        const panel = document.getElementById("secretPanel");
-        const box = document.getElementById("secretContent");
-
-        box.innerHTML = userAnswers.map((x, i) =>
-            `${i + 1}. ${x.q} → ${x.a}`
-        ).join("<br>");
-
-        panel.style.display = "block";
-    };
-
-    document.getElementById("closeSecretPanelBtn").onclick = () => {
-        document.getElementById("secretPanel").style.display = "none";
-    };
-
-    updateQuestion();
-});
-</script>
-
+        window.onload = function() {
+            var savedAnswers = localStorage.getItem('mom_quiz_results');
+            if (savedAnswers) {
+                answersLog = JSON.parse(savedAnswers);
+                updateSecretLog();
+            }
+        };
+    </script>
 </body>
 </html>
