@@ -1,60 +1,58 @@
-[02.06.2026 21:39] Tatev Galoyan: <!DOCTYPE html>
+[02.06.2026 21:45] Tatev Galoyan: <!DOCTYPE html>
 <html lang="hy">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ո՞վ է ավելի... - Մայրիկի Թեստը</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 50%, #ce93d8 100%);
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px;
             color: #4a148c;
         }
 
         .game-container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 30px;
-            padding: 35px 25px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px 20px;
             width: 100%;
-            max-width: 450px;
-            box-shadow: 0 15px 35px rgba(106, 27, 154, 0.2);
+            max-width: 380px; /* Հատուկ չափս հեռախոսների համար */
+            box-shadow: 0 10px 25px rgba(106, 27, 154, 0.15);
             text-align: center;
-            border: 4px solid #ba68c8;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
+            border: 3px solid #ba68c8;
         }
 
         h1 {
-            font-size: 26px;
-            margin-bottom: 12px;
+            font-size: 24px;
+            margin-bottom: 10px;
             color: #6a1b9a;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
 
         p.subtitle {
-            font-size: 15px;
+            font-size: 14px;
             color: #7b1fa2;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             line-height: 1.4;
         }
 
         .progress-bar {
             width: 100%;
-            height: 10px;
+            height: 8px;
             background-color: #f3e5f5;
-            border-radius: 20px;
-            margin-bottom: 35px;
+            border-radius: 10px;
+            margin-bottom: 30px;
             overflow: hidden;
             border: 1px solid #e1bee7;
         }
@@ -62,9 +60,9 @@
         .progress {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #ea80fc, #ab47bc, #7b1fa2);
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 20px;
+            background: linear-gradient(90deg, #ea80fc, #ab47bc);
+            transition: width 0.3s ease;
+            border-radius: 10px;
         }
 
         .question-card {
@@ -73,56 +71,47 @@
 
         .question-card.active {
             display: block;
-            animation: slideIn 0.4s ease-out;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .question-text {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
-            margin-bottom: 35px;
-            min-height: 70px;
+            margin-bottom: 30px;
+            min-height: 60px;
             display: flex;
             justify-content: center;
             align-items: center;
-            line-height: 1.5;
+            line-height: 1.4;
             color: #4a148c;
         }
 
         .btn-container {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 15px;
         }
 
         .btn {
             background: #fdf6ff;
             color: #6a1b9a;
             border: 2px solid #d1c4e9;
-            padding: 18px 25px;
-            font-size: 19px;
+            padding: 16px 20px;
+            font-size: 18px;
             font-weight: bold;
-            border-radius: 20px;
+            border-radius: 16px;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 10px rgba(106, 27, 154, 0.05);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(106, 27, 154, 0.05);
             outline: none;
+            width: 100%;
         }
 
-        .btn:hover {
+        /* Ազդեցությունը հեռախոսով սեղմելիս */
+        .btn:active {
             background: linear-gradient(135deg, #ba68c8, #8e24aa);
             color: white;
             border-color: #ba68c8;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(106, 27, 154, 0.2);
-        }
-
-        .btn:active {
-            transform: translateY(-1px);
+            transform: scale(0.98);
         }
 
         .result-screen {
@@ -131,30 +120,25 @@
 
         .result-screen.active {
             display: block;
-            animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes popUp {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
         }
 
         .score-summary {
             background: #fbf5fe;
-            padding: 20px;
-            border-radius: 20px;
-            margin-top: 25px;
+            padding: 15px;
+            border-radius: 16px;
+            margin-top: 20px;
             text-align: left;
-            max-height: 280px;
+            max-height: 240px;
             overflow-y: auto;
-            border: 2px solid #e1bee7;
+            border: 1px solid #e1bee7;
         }
-[02.06.2026 21:39] Tatev Galoyan: .score-item {
-            margin-bottom: 14px;
-            padding-bottom: 14px;
+
+        .score-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
             border-bottom: 1px dashed #ce93d8;
-            font-size: 15px;
-            line-height: 1.5;
+            font-size: 14px;
+            line-height: 1.4;
         }
 
         .score-item:last-child {
@@ -166,16 +150,15 @@
         .score-item strong {
             color: #7b1fa2;
         }
-
-        .secret-log-btn {
+[02.06.2026 21:45] Tatev Galoyan: .secret-log-btn {
             background: none;
             border: none;
             color: transparent;
             font-size: 16px;
-            margin-top: 20px;
+            margin-top: 15px;
             cursor: pointer;
             display: inline-block;
-            width: 30px;
+            width: 40px;
             height: 30px;
         }
         
@@ -185,31 +168,28 @@
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(30, 5, 50, 0.98);
             color: #fff;
-            padding: 25px;
+            padding: 20px;
             box-sizing: border-box;
             z-index: 1000;
             overflow-y: auto;
-            font-family: 'Segoe UI', sans-serif;
             text-align: left;
         }
-        .secret-panel h2 { color: #ea80fc; margin-bottom: 15px; border-bottom: 2px solid #ba68c8; padding-bottom: 10px; }
-        .close-secret { background: #ba68c8; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; float: right; }
+        .secret-panel h2 { color: #ea80fc; margin-bottom: 15px; border-bottom: 2px solid #ba68c8; padding-bottom: 10px; font-size: 20px; }
+        .close-secret { background: #ba68c8; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; float: right; }
     </style>
 </head>
 <body>
 
     <div class="game-container">
-        <!-- Գլխավոր էջ -->
         <div id="start-card" class="question-card active">
             <h1>🌸 Մայրիկի Թեստը 🌸</h1>
             <p class="subtitle">Տեսնենք, թե որքան լավ ես ճանաչում երեխաներիդ՝ Տաթևին ու Տարոնին։ 🥰</p>
-            <div style="font-size: 65px; margin-bottom: 30px; animation: heartbeat 1.5s infinite alternate;">👩‍👧‍👦✨</div>
+            <div style="font-size: 55px; margin-bottom: 25px;">👩‍👧‍👦✨</div>
             <div class="btn-container">
                 <button class="btn" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; border: none;" onclick="startGame()">Սկսել Խաղը 🚀</button>
             </div>
         </div>
 
-        <!-- Խաղի ընթացք -->
         <div id="game-play" style="display: none;">
             <div class="progress-bar">
                 <div class="progress" id="progress"></div>
@@ -221,128 +201,22 @@
             </div>
         </div>
 
-        <!-- Արդյունքների էջ -->
         <div id="result-screen" class="result-screen">
             <h1>🎉 Վե՛րջ 🎉</h1>
-            <p class="subtitle" style="font-size: 17px; font-weight: bold; margin-bottom: 15px; color: #4a148c;">Մայրիկ, դու հաջողությամբ ավարտեցիր թեստը:</p>
-            <div style="font-size: 55px; margin-bottom: 15px;">❤️🤗✨</div>
-            <p style="font-size: 15px; line-height: 1.6; color: #6a1b9a; padding: 0 10px;">Շնորհակալություն խաղալու համար: Դու աշխարհի ամենալավ ու հոգատար մայրիկն ես:</p>
+            <p class="subtitle" style="font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #4a148c;">Մայրիկ, դու հաջողությամբ ավարտեցիր թեստը:</p>
+            <div style="font-size: 45px; margin-bottom: 15px;">❤️🤗✨</div>
+            <p style="font-size: 14px; line-height: 1.5; color: #6a1b9a;">Շնորհակալություն խաղալու համար: Դու աշխարհի ամենալավ ու հոգատար մայրիկն ես:</p>
             
             <div class="score-summary">
-                <h3 style="color: #4a148c; margin-bottom: 12px; font-size: 16px; text-align: center; border-bottom: 1px solid #e1bee7; padding-bottom: 5px;">📊 Քո ընտրած պատասխանները.</h3>
+                <h3 style="color: #4a148c; margin-bottom: 10px; font-size: 15px; text-align: center; border-bottom: 1px solid #e1bee7; padding-bottom: 5px;">📊 Քո ընտրած պատասխանները.</h3>
                 <div id="summary-list"></div>
             </div>
             
-            <!-- Անտեսանելի կոճակ Տաթևի համար -->
             <button class="secret-log-btn" onclick="toggleSecretPanel()">.</button>
         </div>
     </div>
 
-    <!-- Գաղտնի պանել Տաթևի համար -->
     <div id="secret-panel" class="secret-panel">
         <button class="close-secret" onclick="toggleSecretPanel()">Փակել</button>
         <h2>🕵️‍♀️ Գաղտնի Լոգ (Տաթևի համար)</h2>
-        <p style="color: #e1bee7; margin-bottom: 20px; font-size: 14px;">Մայրիկի ընտրած իրական պատասխանները՝ պահպանված հիշողության մեջ.</p>
-        <div id="secret-log-content" style="line-height: 2.2; font-size: 16px;"></div>
-    </div>
-[02.06.2026 21:39] Tatev Galoyan: <script>
-        const questions = [
-            "Ո՞վ է ավելի խելացի 🧠",
-            "Ո՞վ է սիրում արթուն մնալ մինչև գիշերվա 3-4-ը 🦉🌙",
-            "Ո՞վ է ավելի ուշ արթնանում 🛌💤",
-            "Ո՞վ ավելի շատ կօգնի, երբ հեռախոսդ «կախի» 📱🛠️",
-            "Ո՞վ է տանը ամենաշատը թափթփում 🧹🤷‍♀️",
-            "Ո՞վ է ամենաշատը գումար ծախսում 💸🛍️",
-            "Ո՞վ է ավելի էմոցիոնալ 🥺🎭",
-            "Ո՞վ է ավելի շատ խոսում 🗣️💬"
-        ];
-
-        let currentQuestionIndex = 0;
-        let answersLog = [];
-
-        function startGame() {
-            document.getElementById('start-card').style.display = 'none';
-            document.getElementById('game-play').style.display = 'block';
-            showQuestion();
-        }
-
-        function showQuestion() {
-            if (currentQuestionIndex < questions.length) {
-                const qText = document.getElementById('question-text');
-                qText.style.opacity = 0;
-                setTimeout(() => {
-                    qText.innerText = questions[currentQuestionIndex];
-                    qText.style.opacity = 1;
-                }, 150);
-                
-                const progressPercent = (currentQuestionIndex / questions.length) * 100;
-                document.getElementById('progress').style.width = progressPercent + '%';
-            } else {
-                showResults();
-            }
-        }
-
-        function submitAnswer(chosenName) {
-            answersLog.push({
-                question: questions[currentQuestionIndex],
-                answer: chosenName
-            });
-            
-            localStorage.setItem('mom_quiz_results', JSON.stringify(answersLog));
-
-            currentQuestionIndex++;
-            showQuestion();
-        }
-
-        function showResults() {
-            document.getElementById('game-play').style.display = 'none';
-            document.getElementById('result-screen').classList.add('active');
-            
-            const summaryList = document.getElementById('summary-list');
-            summaryList.innerHTML = '';
-            
-            answersLog.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'score-item';
-                let emoji = item.answer === 'Տաթև' ? '🙋‍♀️' : '🙋‍♂️';
-                div.innerHTML = <strong>${index + 1}. ${item.question}</strong><br><span style="color:#7b1fa2; font-weight:500;">👉 Պատասխան՝ ${emoji} ${item.answer}</span>;
-                summaryList.appendChild(div);
-            });
-
-            updateSecretLog();
-        }
-
-        function updateSecretLog() {
-            const secretContent = document.getElementById('secret-log-content');
-            secretContent.innerHTML = '';
-            answersLog.forEach((item, index) => {
-                let icon = item.answer === 'Տաթև' ? '🙋‍♀️' : '🙋‍♂️';
-                secretContent.innerHTML += ${index + 1}. ${item.question} -> <b style="color:#ea80fc;">${icon} ${item.answer}</b><br>;
-            });
-        }
-
-        function toggleSecretPanel() {
-            const panel = document.getElementById('secret-panel');
-            const savedAnswers = localStorage.getItem('mom_quiz_results');
-            if (savedAnswers && answersLog.length === 0) {
-                answersLog = JSON.parse(savedAnswers);
-                updateSecretLog();
-            }
-            
-            if (panel.style.display === 'block') {
-                panel.style.display = 'none';
-            } else {
-                panel.style.display = 'block';
-            }
-        }
-
-        window.onload = function() {
-            const savedAnswers = localStorage.getItem('mom_quiz_results');
-            if (savedAnswers) {
-                answersLog = JSON.parse(savedAnswers);
-                updateSecretLog();
-            }
-        };
-    </script>
-</body>
-</html>
+        <p style="color: #e1bee7; margin-bottom: 15px; font-size: 13px;">Մայրիկի ընտրած իրական պատ
