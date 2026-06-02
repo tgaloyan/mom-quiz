@@ -1,4 +1,4 @@
-[02.06.2026 21:59] Tatev Galoyan: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hy">
 <head>
     <meta charset="UTF-8">
@@ -146,7 +146,7 @@
         .score-item strong {
             color: #7b1fa2;
         }
-[02.06.2026 21:59] Tatev Galoyan: .secret-btn {
+ .secret-btn {
             background: #f3e5f5;
             border: 1px solid #ce93d8;
             color: #7b1fa2;
@@ -225,7 +225,7 @@
     <div class="game-container">
         <!-- Start Screen -->
         <div id="startScreen" class="screen active">
-            <h1>🌸 Մայրիկի Թեստը 🌸</h1>
+            <h1>🌸Թեստ Մայրիկի Համար 🌸</h1>
             <div class="subtitle">Տեսնենք, թե որքան լավ ես ճանաչում երեխաներիդ՝ Տաթևին ու Տարոնին։ 🥰</div>
             <div class="emoji-big">👩‍👧‍👦✨</div>
             <div class="btn-container">
@@ -261,7 +261,7 @@
             <button class="btn restart-btn" id="newGameBtn">🔄 Խաղալ նորից</button>
         </div>
     </div>
-[02.06.2026 21:59] Tatev Galoyan: <!-- Secret Panel -->
+ <!-- Secret Panel -->
     <div id="secretPanel" class="secret-panel">
         <button class="close-secret" id="closeSecretPanelBtn">Փակել</button>
         <h2>🕵️‍♀️ Գաղտնի Լոգ</h2>
@@ -362,7 +362,7 @@
 
         function updateSecretLog() {
             secretContent.innerHTML = '';
-[02.06.2026 21:59] Tatev Galoyan: if (userAnswers.length === 0) {
+ if (userAnswers.length === 0) {
                 secretContent.innerHTML = '<div style="color: #ce93d8;">Դեռևս պատասխաններ չկան։</div>';
                 return;
             }
