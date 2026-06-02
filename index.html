@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ո՞վ է ավելի... - Մայրիկի Թեստը</title>
+    <title>Մայրիկի Թեստը</title>
+
     <style>
         * {
             box-sizing: border-box;
@@ -14,7 +15,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -24,7 +25,7 @@
         }
 
         .game-container {
-            background: #ffffff;
+            background: #fff;
             border-radius: 24px;
             padding: 30px 20px;
             width: 100%;
@@ -34,63 +35,8 @@
             border: 3px solid #ba68c8;
         }
 
-        h1 {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: #6a1b9a;
-        }
-
-        .subtitle {
-            font-size: 14px;
-            color: #7b1fa2;
-            margin-bottom: 25px;
-            line-height: 1.4;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background-color: #f3e5f5;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            overflow: hidden;
-            border: 1px solid #e1bee7;
-        }
-
-        .progress {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #ea80fc, #ab47bc);
-            transition: width 0.3s ease;
-            border-radius: 10px;
-        }
-
-        .screen {
-            display: none;
-        }
-
-        .screen.active {
-            display: block;
-        }
-
-        .question-text {
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 30px;
-            min-height: 60px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            line-height: 1.4;
-            color: #4a148c;
-            padding: 0 10px;
-        }
-
-        .btn-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+        .screen { display: none; }
+        .screen.active { display: block; }
 
         .btn {
             background: #fdf6ff;
@@ -101,338 +47,186 @@
             font-weight: bold;
             border-radius: 16px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px rgba(106, 27, 154, 0.05);
-            outline: none;
             width: 100%;
+            transition: 0.2s;
         }
 
         .btn:hover {
-            background: linear-gradient(135deg, #ba68c8, #8e24aa);
+            background: #8e24aa;
             color: white;
-            border-color: #ba68c8;
-            transform: scale(1.02);
         }
 
-        .btn:active {
-            transform: scale(0.98);
+        .progress-bar {
+            height: 8px;
+            background: #f3e5f5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
         }
 
-        .score-summary {
-            background: #fbf5fe;
-            padding: 15px;
-            border-radius: 16px;
-            margin-top: 20px;
-            text-align: left;
-            max-height: 240px;
-            overflow-y: auto;
-            border: 1px solid #e1bee7;
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ea80fc, #ab47bc);
+            transition: 0.3s;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 25px 0;
         }
 
         .score-item {
-            margin-bottom: 12px;
-            padding-bottom: 12px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
             border-bottom: 1px dashed #ce93d8;
-            font-size: 14px;
-            line-height: 1.4;
         }
 
-        .score-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .score-item strong {
-            color: #7b1fa2;
-        }
- .secret-btn {
-            background: #f3e5f5;
-            border: 1px solid #ce93d8;
-            color: #7b1fa2;
-            font-size: 14px;
-            margin-top: 15px;
-            cursor: pointer;
-            display: inline-block;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-            transition: all 0.2s ease;
-        }
-        
-        .secret-btn:hover {
-            background-color: #e1bee7;
-        }
-        
-        .restart-btn {
-            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
-            color: white;
-            border: none;
-            margin-top: 20px;
-        }
-        
-        .restart-btn:hover {
-            background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
-        }
-        
         .secret-panel {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(30, 5, 50, 0.98);
-            color: #fff;
-            padding: 20px;
-            box-sizing: border-box;
-            z-index: 1000;
-            overflow-y: auto;
-            text-align: left;
-        }
-        
-        .secret-panel h2 {
-            color: #ea80fc;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #ba68c8;
-            padding-bottom: 10px;
-            font-size: 20px;
-        }
-        
-        .close-secret {
-            background: #ba68c8;
             color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            float: right;
-            margin-bottom: 15px;
-        }
-        
-        .close-secret:hover {
-            background: #9c27b0;
-        }
-        
-        .emoji-big {
-            font-size: 55px;
-            margin-bottom: 25px;
+            padding: 20px;
+            overflow-y: auto;
         }
     </style>
 </head>
+
 <body>
-    <div class="game-container">
-        <!-- Start Screen -->
-        <div id="startScreen" class="screen active">
-            <h1>🌸Թեստ Մայրիկի Համար 🌸</h1>
-            <div class="subtitle">Տեսնենք, թե որքան լավ ես ճանաչում երեխաներիդ՝ Տաթևին ու Տարոնին։ 🥰</div>
-            <div class="emoji-big">👩‍👧‍👦✨</div>
-            <div class="btn-container">
-                <button class="btn" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; border: none;" id="startBtn">Սկսել Խաղը 🚀</button>
-            </div>
-        </div>
+<div class="game-container">
 
-        <!-- Game Screen -->
-        <div id="gameScreen" class="screen">
-            <div class="progress-bar">
-                <div class="progress" id="progressFill"></div>
-            </div>
-            <div class="question-text" id="questionDisplay"></div>
-            <div class="btn-container">
-                <button class="btn" id="tatevBtn">🙋‍♀️ Տաթև</button>
-                <button class="btn" id="taronBtn">🙋‍♂️ Տարոն</button>
-            </div>
-        </div>
-
-        <!-- Result Screen -->
-        <div id="resultScreen" class="screen">
-            <h1>🎉 Վե՛րջ 🎉</h1>
-            <div class="subtitle" style="font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #4a148c;">Մայրիկ, դու հաջողությամբ ավարտեցիր թեստը:</div>
-            <div class="emoji-big">❤️🤗✨</div>
-            <div style="font-size: 14px; line-height: 1.5; color: #6a1b9a; margin-bottom: 15px;">Շնորհակալություն խաղալու համար: Դու աշխարհի ամենալավ ու հոգատար մայրիկն ես:</div>
-            
-            <div class="score-summary">
-                <h3 style="color: #4a148c; margin-bottom: 10px; font-size: 15px; text-align: center; border-bottom: 1px solid #e1bee7; padding-bottom: 5px;">📊 Քո ընտրած պատասխանները.</h3>
-                <div id="answersSummary"></div>
-            </div>
-            
-            <button class="secret-btn" id="showSecretBtn">🔓 Գաղտնի լոգ</button>
-            <button class="btn restart-btn" id="newGameBtn">🔄 Խաղալ նորից</button>
-        </div>
-    </div>
- <!-- Secret Panel -->
-    <div id="secretPanel" class="secret-panel">
-        <button class="close-secret" id="closeSecretPanelBtn">Փակել</button>
-        <h2>🕵️‍♀️ Գաղտնի Լոգ</h2>
-        <div style="color: #e1bee7; margin-bottom: 15px; font-size: 13px;">Մայրիկի ընտրած պատասխանները.</div>
-        <div id="secretContent"></div>
+    <div id="startScreen" class="screen active">
+        <h1>🌸 Մայրիկի Թեստը 🌸</h1>
+        <p>Տեսնենք որքան լավ ես ճանաչում երեխաներիդ</p>
+        <button class="btn" id="startBtn">Սկսել 🚀</button>
     </div>
 
-    <script>
-        // Questions
-        const QUESTIONS = [
-            "Ո՞վ է ավելի խելացի 🧠",
-            "Ո՞վ է սիրում արթուն մնալ մինչև գիշերվա 3-4-ը 🦉🌙",
-            "Ո՞վ է ավելի ուշ արթնանում 🛌💤",
-            "Ո՞վ ավելի շատ կօգնի, երբ հեռախոսդ «կախի» 📱🛠️",
-            "Ո՞վ է տանը ամենաշատը թափթփում 🧹🤷‍♀️",
-            "Ո՞վ է ամենաշատը գումար ծախսում 💸🛍️",
-            "Ո՞վ է ավելի էմոցիոնալ 🥺🎭",
-            "Ո՞վ է ավելի շատ խոսում 🗣️💬"
-        ];
+    <div id="gameScreen" class="screen">
+        <div class="progress-bar">
+            <div class="progress" id="progressFill"></div>
+        </div>
 
-        // Game state
-        let currentIndex = 0;
-        let userAnswers = [];
+        <div class="question-text" id="questionDisplay"></div>
 
-        // DOM elements
-        const startScreen = document.getElementById('startScreen');
-        const gameScreen = document.getElementById('gameScreen');
-        const resultScreen = document.getElementById('resultScreen');
-        const secretPanel = document.getElementById('secretPanel');
-        const questionDisplay = document.getElementById('questionDisplay');
-        const progressFill = document.getElementById('progressFill');
-        const answersSummary = document.getElementById('answersSummary');
-        const secretContent = document.getElementById('secretContent');
+        <button class="btn" id="tatevBtn">🙋‍♀️ Տաթև</button>
+        <br><br>
+        <button class="btn" id="taronBtn">🙋‍♂️ Տարոն</button>
+    </div>
 
-        // Functions
-        function showScreen(screenName) {
-            startScreen.classList.remove('active');
-            gameScreen.classList.remove('active');
-            resultScreen.classList.remove('active');
-            
-            if (screenName === 'start') {
-                startScreen.classList.add('active');
-            } else if (screenName === 'game') {
-                gameScreen.classList.add('active');
-            } else if (screenName === 'result') {
-                resultScreen.classList.add('active');
-            }
+    <div id="resultScreen" class="screen">
+        <h2>🎉 Ավարտ 🎉</h2>
+
+        <div id="answersSummary"></div>
+
+        <button class="btn" id="newGameBtn">🔄 Նորից</button>
+        <button class="btn" id="showSecretBtn">🔓 Գաղտնի</button>
+    </div>
+
+</div>
+
+<div id="secretPanel" class="secret-panel">
+    <button class="btn" id="closeSecretPanelBtn">Փակել</button>
+    <div id="secretContent"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const QUESTIONS = [
+        "Ո՞վ է ավելի խելացի 🧠",
+        "Ո՞վ է ուշ քնում 🌙",
+        "Ո՞վ է ուշ արթնանում 🛌",
+        "Ո՞վ է շատ խոսում 🗣️"
+    ];
+
+    let currentIndex = 0;
+    let userAnswers = [];
+
+    const screens = {
+        start: document.getElementById("startScreen"),
+        game: document.getElementById("gameScreen"),
+        result: document.getElementById("resultScreen")
+    };
+
+    const questionDisplay = document.getElementById("questionDisplay");
+    const progressFill = document.getElementById("progressFill");
+
+    function showScreen(name) {
+        Object.values(screens).forEach(s => s.classList.remove("active"));
+        screens[name].classList.add("active");
+    }
+
+    function updateQuestion() {
+        questionDisplay.textContent = QUESTIONS[currentIndex];
+        progressFill.style.width = (currentIndex / QUESTIONS.length) * 100 + "%";
+    }
+
+    function save(answer) {
+        userAnswers.push({
+            q: QUESTIONS[currentIndex],
+            a: answer
+        });
+
+        currentIndex++;
+
+        if (currentIndex >= QUESTIONS.length) {
+            showResults();
+        } else {
+            updateQuestion();
         }
+    }
 
-        function updateProgress() {
-            const percent = (currentIndex / QUESTIONS.length) * 100;
-            progressFill.style.width = percent + '%';
-        }
+    function showResults() {
+        const box = document.getElementById("answersSummary");
+        box.innerHTML = "";
 
-        function displayCurrentQuestion() {
-            if (currentIndex < QUESTIONS.length) {
-                questionDisplay.textContent = QUESTIONS[currentIndex];
-                updateProgress();
-            }
-        }
+        userAnswers.forEach((item, i) => {
+            const div = document.createElement("div");
 
-        function saveAnswer(choice) {
-            // Save the answer
-            userAnswers.push({
-                question: QUESTIONS[currentIndex],
-                answer: choice
-            });
-            
-            // Move to next question
-            currentIndex++;
-            
-            // Check if game is finished
-            if (currentIndex >= QUESTIONS.length) {
-                showResults();
-            } else {
-                displayCurrentQuestion();
-            }
-        }
+            // FIXED SYNTAX HERE
+            div.innerHTML =
+                `<strong>${i + 1}. ${item.q}</strong><br>👉 ${item.a}`;
 
-        function showResults() {
-            // Display summary
-            answersSummary.innerHTML = '';
-            for (let i = 0; i < userAnswers.length; i++) {
-                const item = userAnswers[i];
-                const emoji = item.answer === 'Տաթև' ? '🙋‍♀️' : '🙋‍♂️';
-                const div = document.createElement('div');
-                div.className = 'score-item';
-                div.innerHTML = <strong>${i + 1}. ${item.question}</strong><br><span style="color:#7b1fa2; font-weight:500;">👉 Պատասխան՝ ${emoji} ${item.answer}</span>;
-                answersSummary.appendChild(div);
-            }
-            
-            // Update secret log
-            updateSecretLog();
-            
-            // Show result screen
-            showScreen('result');
-        }
+            div.className = "score-item";
+            box.appendChild(div);
+        });
 
-        function updateSecretLog() {
-            secretContent.innerHTML = '';
- if (userAnswers.length === 0) {
-                secretContent.innerHTML = '<div style="color: #ce93d8;">Դեռևս պատասխաններ չկան։</div>';
-                return;
-            }
-            
-            for (let i = 0; i < userAnswers.length; i++) {
-                const item = userAnswers[i];
-                const icon = item.answer === 'Տաթև' ? '🙋‍♀️' : '🙋‍♂️';
-                const div = document.createElement('div');
-                div.style.marginBottom = '10px';
-                div.style.paddingBottom = '10px';
-                div.style.borderBottom = '1px solid #4a148c';
-                div.innerHTML = ${i + 1}. ${item.question} → <strong style="color:#ea80fc;">${icon} ${item.answer}</strong>;
-                secretContent.appendChild(div);
-            }
-        }
+        showScreen("result");
+    }
 
-        function startNewGame() {
-            currentIndex = 0;
-            userAnswers = [];
-            showScreen('game');
-            displayCurrentQuestion();
-        }
+    function startGame() {
+        currentIndex = 0;
+        userAnswers = [];
+        showScreen("game");
+        updateQuestion();
+    }
 
-        function resetAndStart() {
-            startNewGame();
-        }
+    document.getElementById("startBtn").onclick = startGame;
+    document.getElementById("tatevBtn").onclick = () => save("Տաթև");
+    document.getElementById("taronBtn").onclick = () => save("Տարոն");
+    document.getElementById("newGameBtn").onclick = startGame;
 
-        function showSecretPanel() {
-            updateSecretLog();
-            secretPanel.style.display = 'block';
-        }
+    document.getElementById("showSecretBtn").onclick = () => {
+        const panel = document.getElementById("secretPanel");
+        const box = document.getElementById("secretContent");
 
-        function hideSecretPanel() {
-            secretPanel.style.display = 'none';
-        }
+        box.innerHTML = userAnswers.map((x, i) =>
+            `${i + 1}. ${x.q} → ${x.a}`
+        ).join("<br>");
 
-        // Event handlers
-        document.getElementById('startBtn').onclick = function() {
-            startNewGame();
-        };
-        
-        document.getElementById('tatevBtn').onclick = function() {
-            saveAnswer('Տաթև');
-        };
-        
-        document.getElementById('taronBtn').onclick = function() {
-            saveAnswer('Տարոն');
-        };
-        
-        document.getElementById('newGameBtn').onclick = function() {
-            startNewGame();
-        };
-        
-        document.getElementById('showSecretBtn').onclick = function() {
-            showSecretPanel();
-        };
-        
-        document.getElementById('closeSecretPanelBtn').onclick = function() {
-            hideSecretPanel();
-        };
-        
-        // Close secret panel when clicking on background
-        secretPanel.onclick = function(e) {
-            if (e.target === secretPanel) {
-                hideSecretPanel();
-            }
-        };
+        panel.style.display = "block";
+    };
 
-        // Initialize - make sure everything is ready
-        console.log('Game initialized successfully');
-    </script>
+    document.getElementById("closeSecretPanelBtn").onclick = () => {
+        document.getElementById("secretPanel").style.display = "none";
+    };
+
+    updateQuestion();
+});
+</script>
+
 </body>
 </html>
